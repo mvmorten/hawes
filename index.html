@@ -158,8 +158,8 @@
       }
       if (closestLayer) {
         closestLayer.layer.setStyle({
-          color: 'blue',
-          opacity: 0.05,
+          color: '#FF6600',
+          opacity: 0.75,
           weight: 10
         })
       }
@@ -168,9 +168,9 @@
       if (closestLayer) {
         $("#trailName").html(closestLayer.layer.options.trail_name);
         closestLayer.layer.setStyle({
-          color: 'blue',
-          opacity: 0.1,
-          weight: 10
+          color: '#00FF00',
+          opacity: 0.9,
+          weight: 12
         });
       }
       else {
@@ -223,7 +223,7 @@
           }
           else {
 
-            var polyline = L.polyline(latlngs, { color: 'blue', opacity: 0.05, weight: 10, className: trail_name, trail_name: trail_name }).addTo(map);
+            var polyline = L.polyline(latlngs, { color: '#FF6600', opacity: 0.75, weight: 10, className: trail_name, trail_name: trail_name }).addTo(map);
             stuff.push(polyline);
 
             //polyline.on(
