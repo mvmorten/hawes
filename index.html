@@ -166,12 +166,26 @@
 
       closestLayer = L.GeometryUtil.closestLayer(map, stuff, marker.getLatLng());
       if (closestLayer) {
-        $("#trailName").html(closestLayer.layer.options.trail_name);
-        closestLayer.layer.setStyle({
-          color: '#00FF00',
-          opacity: 0.9,
-          weight: 12
-        });
+        // Convert distance from meters to miles (1 mile = 1609.34 meters)
+        var distanceInMiles = closestLayer.distance / 1609.34;
+
+        // Only show trail if within 5 miles (meaning we're at Hawes)
+        if (distanceInMiles <= 5) {
+          $("#trailName").html(closestLayer.layer.options.trail_name);
+          closestLayer.layer.setStyle({
+            color: '#00FF00',
+            opacity: 0.9,
+            weight: 12
+          });
+        } else {
+          // Too far away - not at Hawes
+          $("#trailName").html("");
+          closestLayer.layer.setStyle({
+            color: '#FF6600',
+            opacity: 0.75,
+            weight: 10
+          });
+        }
       }
       else {
         $("#trailName").html("");
